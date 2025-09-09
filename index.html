@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究生综合成绩计算器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>研究生综合成绩计算器</h1>
+            <p>通信工程学院2024-2025学年研究生优秀奖学金评定</p>
+        </header>
+
+        <main>
+            <div class="form-section">
+                <h2>基本信息</h2>
+                <div class="input-group">
+                    <label for="studentName">姓名：</label>
+                    <input type="text" id="studentName" placeholder="请输入姓名">
+                </div>
+                <div class="input-group">
+                    <label for="studentId">学号：</label>
+                    <input type="text" id="studentId" placeholder="请输入学号">
+                </div>
+                <div class="input-group">
+                    <label for="gradeLevel">年级：</label>
+                    <select id="gradeLevel">
+                        <option value="grade2">硕士二年级</option>
+                        <option value="grade3">硕士三年级</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section" id="courseSection">
+                <h2>课程成绩 (硕士二年级权重: 50%)</h2>
+                <div class="course-container">
+                    <div class="course-item">
+                        <label>课程1：</label>
+                        <input type="text" class="course-name" placeholder="课程名称">
+                        <input type="number" class="course-score" placeholder="成绩" min="0" max="100" step="0.1">
+                        <input type="number" class="course-credit" placeholder="学分" min="0" step="0.5">
+                        <input type="number" class="course-max" placeholder="该课程最高分" min="0" max="100" step="0.1">
+                    </div>
+                    <div class="course-item">
+                        <label>课程2：</label>
+                        <input type="text" class="course-name" placeholder="课程名称">
+                        <input type="number" class="course-score" placeholder="成绩" min="0" max="100" step="0.1">
+                        <input type="number" class="course-credit" placeholder="学分" min="0" step="0.5">
+                        <input type="number" class="course-max" placeholder="该课程最高分" min="0" max="100" step="0.1">
+                    </div>
+                    <div class="course-item">
+                        <label>英语：</label>
+                        <input type="text" class="course-name" value="英语" readonly>
+                        <input type="number" class="course-score" placeholder="成绩" min="0" max="100" step="0.1">
+                        <input type="number" class="course-credit" placeholder="学分" min="0" step="0.5">
+                        <input type="number" class="course-max" placeholder="该课程最高分" min="0" max="100" step="0.1">
+                        <span class="score-info">(英语成绩按40%计算)</span>
+                    </div>
+                </div>
+                <button type="button" id="addCourse">添加课程</button>
+            </div>
+
+            <div class="form-section" id="thesisSection" style="display: none;">
+                <h2>论文中期检查 (硕士三年级权重: 35%)</h2>
+                <div class="input-group">
+                    <label for="thesisScore">论文中期检查分数：</label>
+                    <input type="number" id="thesisScore" min="0" max="100" step="0.1" placeholder="分数">
+                </div>
+                <div class="input-group">
+                    <label for="thesisMaxScore">论文中期检查最高分：</label>
+                    <input type="number" id="thesisMaxScore" min="0" max="100" step="0.1" placeholder="最高分">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>科研成果 (硕士二年级权重: 35%, 硕士三年级权重: 50%)</h2>
+                <div class="research-container">
+                    <div class="input-group">
+                        <label for="topJournals">顶级期刊论文 (20分/篇)：</label>
+                        <input type="number" id="topJournals" min="0" placeholder="篇数">
+                        <span class="score-info">IEEE Trans系列指定期刊、中科院1区</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="zone2Papers">中科院2区论文 (12分/篇)：</label>
+                        <input type="number" id="zone2Papers" min="0" placeholder="篇数">
+                    </div>
+                    <div class="input-group">
+                        <label for="zone34Papers">中科院3、4区论文 (6分/篇)：</label>
+                        <input type="number" id="zone34Papers" min="0" placeholder="篇数">
+                        <span class="score-info">包括《自动化学报》等指定期刊</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="inventionPatents">发明专利授权 (6分/件)：</label>
+                        <input type="number" id="inventionPatents" min="0" placeholder="件数">
+                        <span class="score-info">以发明专利证书授权公告日为准</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="eiJournals">EI检索期刊论文 (3分/篇)：</label>
+                        <input type="number" id="eiJournals" min="0" placeholder="篇数">
+                    </div>
+                    <div class="input-group">
+                        <label for="researchAwards">省级以上科研奖励前五名 (3分/项)：</label>
+                        <input type="number" id="researchAwards" min="0" placeholder="项数">
+                    </div>
+                    <div class="input-group">
+                        <label for="researchProjects">省级及以上科研项目资助 (3分/项)：</label>
+                        <input type="number" id="researchProjects" min="0" placeholder="项数">
+                    </div>
+                    <div class="input-group">
+                        <label for="researchMaxScore">科研分最高分：</label>
+                        <input type="number" id="researchMaxScore" min="0" step="0.1" placeholder="参评人员中的最高分">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>思想政治表现 (权重: 15%)</h2>
+                <div class="activity-container">
+                    <div class="input-group">
+                        <label for="leadership">研究生干部 (取单项最高分)：</label>
+                        <select id="leadership">
+                            <option value="0">无</option>
+                            <option value="1">校、院研究生会部员、班级心理委员</option>
+                            <option value="2">院研究生会部长、党支部委员</option>
+                            <option value="3">校、院研究生会副主席、党团支部书记、班长</option>
+                            <option value="4">校、院研究生会主席、团委副书记</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="activityScore">活动加分 (最高5分)：</label>
+                        <input type="number" id="activityScore" min="0" max="5" step="0.1" placeholder="分数">
+                        <span class="score-info">代表学院参加活动1-2分，其他表现0-3分</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="otherHonors">其他荣誉：</label>
+                        <select id="otherHonors">
+                            <option value="0">无</option>
+                            <option value="1">无偿献血、省市级以上表彰等</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="politicalMaxScore">思想政治表现分最高分：</label>
+                        <input type="number" id="politicalMaxScore" min="0" step="0.1" placeholder="参评人员中的最高分">
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button type="button" id="calculate">计算综合成绩</button>
+                <button type="button" id="reset">重置</button>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <h2>计算结果</h2>
+                <div class="result-item" id="courseResult">
+                    <span class="result-label">课程积分 (Ascore)：</span>
+                    <span class="result-value" id="courseScore">--</span>
+                </div>
+                <div class="result-item" id="thesisResult" style="display: none;">
+                    <span class="result-label">论文中期检查积分 (Bscore)：</span>
+                    <span class="result-value" id="thesisScoreResult">--</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">科研积分：</span>
+                    <span class="result-value" id="researchScoreResult">--</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">思想政治表现积分 (Cscore)：</span>
+                    <span class="result-value" id="politicalScoreResult">--</span>
+                </div>
+                <div class="result-item total">
+                    <span class="result-label">综合成绩：</span>
+                    <span class="result-value" id="totalScore">--</span>
+                </div>
+                <div class="result-item ranking">
+                    <span class="result-label">评定等级：</span>
+                    <span class="result-value" id="ranking">--</span>
+                </div>
+                <div class="calculation-details">
+                    <h3>计算详情</h3>
+                    <div id="calculationDetails">--</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
