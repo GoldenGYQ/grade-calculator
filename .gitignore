@@ -1,0 +1,19 @@
+# 排除PDF文件（包含敏感信息）
+*.pdf
+
+# 排除系统文件
+.DS_Store
+Thumbs.db
+
+# 排除编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 排除临时文件
+*.tmp
+*.temp
+
+# 排除日志文件
+*.log
