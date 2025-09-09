@@ -16,7 +16,15 @@
 - EI期刊论文：3分
 - 科研获奖：3分
 - 科研项目：3分
+# 先移除错误的远程配置（如果有）
+git remote remove origin
 
+# 添加正确的远程仓库地址（替换为您的实际GitHub用户名）
+
+
+# 推送代码
+git branch -M main
+git push -u origin main
 ### 🏆 思想政治表现评分
 - 研究生会主席团：4分
 - 研究生会部长：3分
@@ -35,7 +43,7 @@
 ## 快速开始
 
 ### 在线访问
-访问 [GitHub Pages](https://yourusername.github.io/grade-calculator) 直接使用
+访问 [GitHub Pages](https://GoldenGYQ.github.io/grade-calculator) 直接使用
 
 ### 本地运行
 
